@@ -3,24 +3,22 @@ from app.repositories.mongo_repo import RepositorioMongo
 from app.repositories.mysql_repo import RepositorioMySQL
 
 # --- O "INTERRUPTOR" DO SEU BENCHMARK ---
-# Altere esta variável para "MONGO" ou "MYSQL" para trocar o banco
-DB_PARA_USAR = "MONGO" 
+DB_PARA_USAR = "MONGO"  # Opções: "MONGO" ou "MYSQL"
 # -----------------------------------------
 
-# (No futuro, você vai carregar isso de um arquivo .env ou config.py)
-MONGO_CONN_STR = "mongodb://localhost:27017/rolamentos_db"
-MYSQL_CONN_STR = "mysql+pymysql://user:pass@localhost/rolamentos_db"
-
+# ATUALIZE AQUI: Esta é a SUA string de conexão com a SUA senha
+MONGO_CONN_STR = "mongodb+srv://app_rolamentos:senha123@teste.w0mqw2a.mongodb.net/?appName=Teste"
+MYSQL_CONN_STR = "mysql+pymysql://root:@localhost/rolamentos_db" # <--- 2. ATUALIZE AQUI
 
 # --- CRIADOR DE INSTÂNCIA (SINGLETON) ---
-# Nós criamos a instância do repositório UMA VEZ
-# e a reutilizamos em todas as requisições.
-# Isso evita reconectar ao banco a cada POST da ESP.
-
 repositorio_global: IRepositorioMedicao
 
 if DB_PARA_USAR == "MONGO":
-    repositorio_global = RepositorioMongo(connection_string=MONGO_CONN_STR)
+    # Ajustamos para passar a string E o nome do banco
+    repositorio_global = RepositorioMongo(
+        connection_string=MONGO_CONN_STR, 
+        db_name="rolamentos_db" # O nome do banco que será criado no seu cluster
+    )
 elif DB_PARA_USAR == "MYSQL":
     repositorio_global = RepositorioMySQL(connection_string=MYSQL_CONN_STR)
 else:
@@ -28,10 +26,4 @@ else:
 
 
 def get_repositorio() -> IRepositorioMedicao:
-    """
-    Esta é a nossa função de "dependência".
-    O FastAPI vai chamar esta função e "injetar"
-    o que ela retornar (o 'repositorio_global')
-    no nosso endpoint.
-    """
     return repositorio_global

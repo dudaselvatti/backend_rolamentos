@@ -1,4 +1,5 @@
 from fastapi import APIRouter, Depends  # <--- 1. Importe o 'Depends'
+from datetime import datetime
 from app.models import Medicao
 from app.repositories.base_repo import IRepositorioMedicao # <--- 2. Importe a Interface
 from app.dependencies import get_repositorio # <--- 3. Importe nosso "provedor"
@@ -30,3 +31,22 @@ def registrar_medicao(
         return {"status": "Erro ao salvar", "detalhe": str(e)}
 
     return {"status": "Dado salvo com sucesso", "id_sensor": medicao.id_sensor}
+
+@router.get("/api/dados")
+def buscar_dados_por_periodo(
+    # FastAPI vai transformar os parâmetros da URL (query parameters)
+    # em objetos 'datetime' automaticamente.
+    # Ex: /v1/api/dados?inicio=2025-01-01T00:00:00&fim=2025-01-02T00:00:00
+    inicio: datetime,
+    fim: datetime,
+    
+    # A mesma injeção de dependência. O endpoint não sabe
+    # qual banco ele está consultando (Mongo ou MySQL).
+    repositorio: IRepositorioMedicao = Depends(get_repositorio)
+):
+    
+    # Simplesmente chamamos o método que já criamos na interface
+    dados = repositorio.buscar_por_periodo(inicio, fim)
+    
+    # E retornamos a lista de medições (o FastAPI converte para JSON)
+    return dados
