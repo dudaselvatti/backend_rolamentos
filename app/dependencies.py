@@ -7,7 +7,8 @@ DB_PARA_USAR = "MONGO"  # Opções: "MONGO" ou "MYSQL"
 # -----------------------------------------
 
 # ATUALIZE AQUI: Esta é a SUA string de conexão com a SUA senha
-MONGO_CONN_STR = "mongodb+srv://app_rolamentos:senha123@teste.w0mqw2a.mongodb.net/?appName=Teste"
+## MONGO_CONN_STR = "mongodb+srv://app_rolamentos:senha123@teste.w0mqw2a.mongodb.net/?appName=Teste"
+MONGO_CONN_STR = "mongodb://localhost:27017/"
 MYSQL_CONN_STR = "mysql+pymysql://root:@localhost/rolamentos_db" # <--- 2. ATUALIZE AQUI
 
 # --- CRIADOR DE INSTÂNCIA (SINGLETON) ---
