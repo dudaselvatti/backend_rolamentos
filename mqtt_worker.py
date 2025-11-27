@@ -3,12 +3,11 @@ import json
 import time
 import numpy as np
 
-# Importa NOSSAS próprias ferramentas de banco de dados
 from app.dependencies import get_repositorio
 from app.models import Medicao
 
 # --- Configurações ---
-BROKER_ADDRESS = "broker.hivemq.com"  # Um broker MQTT público e gratuito
+BROKER_ADDRESS = "broker.hivemq.com" 
 MQTT_TOPIC = "rolamentos/benchmark"
 latencias_salvar_ms = []
 
@@ -34,17 +33,16 @@ def on_connect(client, userdata, flags, rc, properties=None):
     else:
         print(f"Falha ao conectar ao Broker, código: {rc}")
 
-# Função: O que fazer quando uma MENSAGEM CHEGA
 def on_message(client, userdata, msg):
     try:
-        # 1. Decodifica a mensagem (vem como bytes)
+        
         payload = msg.payload.decode("utf-8")
         dados_json = json.loads(payload)
         
-        # 2. Valida os dados usando nosso modelo Pydantic
+        
         medicao = Medicao(**dados_json)
         
-        # 3. --- O BENCHMARK DE ESCRITA COMEÇA AQUI ---
+       
         inicio_save = time.perf_counter()
         
         repositorio.salvar(medicao)
@@ -80,7 +78,6 @@ except KeyboardInterrupt:
     print("\nDesconectando do MQTT...")
     client.disconnect()
     
-    # --- Exibe os Resultados Finais ---
     if latencias_salvar_ms:
         print("\n--- BENCHMARK DE ESCRITA (MQTT) CONCLUÍDO ---")
         print("\nEstatísticas de Latência de SALVAMENTO (puro DB):")

@@ -61,9 +61,7 @@ class RepositorioMongo(IRepositorioMedicao):
                     "$lte": fim
                 }
             })
-            
-            # Converte os resultados de volta para objetos Medicao
-            # (Ignoramos o _id e timestamp_servidor para caber no modelo)
+
             resultados = []
             for doc in cursor:
                 doc.pop('_id', None)
