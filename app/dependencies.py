@@ -3,7 +3,7 @@ from app.repositories.mongo_repo import RepositorioMongo
 from app.repositories.mysql_repo import RepositorioMySQL
 
 # --- O "INTERRUPTOR" DO SEU BENCHMARK ---
-DB_PARA_USAR = "MYSQL"  # Opções: "MONGO" ou "MYSQL"
+DB_PARA_USAR = "MONGO"  # Opções: "MONGO" ou "MYSQL"
 # -----------------------------------------
 
 # ATUALIZE AQUI: Esta é a SUA string de conexão com a SUA senha

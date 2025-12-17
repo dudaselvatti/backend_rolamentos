@@ -96,7 +96,7 @@ def desenhar_card_sensor(df_sensor, nome_sensor):
         st.caption("📉 Domínio do Tempo")
         fig_t = px.line(
             df_sensor, x='data_final', y=['x', 'y', 'z'],
-            height=300, color_discrete_sequence=["#00f2c3", "#ff6b6b", "#1c83e1"]
+            height=300, color_discrete_sequence=["#f20000", "#1d00c0", "#1a5c00"]
         )
         fig_t.update_layout(
             hovermode="x unified", plot_bgcolor="rgba(0,0,0,0)", 
@@ -117,7 +117,7 @@ def desenhar_card_sensor(df_sensor, nome_sensor):
                                      'Eixo': ['X']*len(fx) + ['Y']*len(fy)})
                 
                 fig_fft = px.line(dfft, x='Hz', y='Amp', color='Eixo', height=300,
-                                  color_discrete_sequence=["#00f2c3", "#ff6b6b"])
+                                  color_discrete_sequence=["#f20000", "#1d00c0"])
                 fig_fft.update_layout(plot_bgcolor="rgba(0,0,0,0)", paper_bgcolor="rgba(0,0,0,0)", font=dict(color="white"))
                 fig_fft.update_xaxes(showgrid=True, gridwidth=1, gridcolor='#444')
                 fig_fft.update_yaxes(showgrid=True, gridwidth=1, gridcolor='#444')
